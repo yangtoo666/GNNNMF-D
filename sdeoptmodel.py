@@ -366,12 +366,14 @@ class VPSDE_Model(nn.Module):
         predicted_score = score_estimator(s_noisy)
 
         loss = torch.mean((predicted_score - theory_score) ** 2)
-
+        
+        loss =10*torch.log10(loss + 1e-8)
+        
         return loss
 
     @classmethod
     def load_model(cls, path):
-        package = torch.load(path, map_location=lambda storage, loc: storage)
+        package = torch.load(path, map___cpLocation=lambda storage, loc: storage)
         model = cls.load_model_from_package(package)
         return model
 
